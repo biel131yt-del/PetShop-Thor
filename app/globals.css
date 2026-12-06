@@ -123,3 +123,13 @@
 }
 @keyframes mobile-drawer-in{from{transform:translateX(-20px);opacity:.65}to{transform:translateX(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.mobile-drawer-backdrop,.mobile-drawer{animation:none}}
+
+/* Show the category photos as complete, centered card compositions on mobile. */
+@media(max-width:640px){
+  .category-card{height:clamp(188px,58vw,240px)}
+  .category-card img{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;mix-blend-mode:normal}
+  .category-clothes img{object-position:center 56%}
+  .category-play img{object-position:center 55%}
+  .category-walk img{object-position:center 55%}
+  .category-cats img{object-position:center 53%}
+}
