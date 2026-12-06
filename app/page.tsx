@@ -324,7 +324,6 @@ export default function Home() {
         </div>
         <div className="local-art" aria-label="Mapa interativo da regiao da Thor Pet Store">
           <iframe className="local-map-frame" src={mapEmbedUrl} title="Mapa interativo da loja Thor Pet Store" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <div className="map-live-badge"><span /> Mapa interativo</div>
           <div className="map-location-pulse" aria-hidden="true" />
           <div className="map-controls" aria-label="Controles de zoom do mapa">
