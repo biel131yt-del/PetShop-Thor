@@ -319,11 +319,11 @@ export default function Home() {
             <p className="eyebrow">A THOR PET STORE TAMB&#xC9;M EST&#xC1; POR PERTO</p>
             <h2>Prefere retirar? <em>Combinamos com voc&#xEA;.</em></h2>
             <p>Consulte a equipe pelo WhatsApp para combinar a retirada e receber a localiza&#xE7;&#xE3;o da loja.</p>
-            <a className="light-button" href={MAP_URL} target="_blank" rel="noreferrer">Tra\u00E7ar rota <Icon name="arrow" size={17} /></a>
+            <a className="light-button" href={MAP_URL} target="_blank" rel="noreferrer">Tra&#xE7;ar rota <Icon name="arrow" size={17} /></a>
           </div>
         </div>
-        <div className="local-art" aria-label="Mapa interativo da regi�o da Thor Pet Store">
-          <iframe className="local-map-frame" src={mapEmbedUrl} title="Mapa interativo da localiza��o da Thor Pet Store"
+        <div className="local-art" aria-label="Mapa interativo da regiao da Thor Pet Store">
+          <iframe className="local-map-frame" src={mapEmbedUrl} title="Mapa interativo da loja Thor Pet Store" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <div className="map-live-badge"><span /> Mapa interativo</div>
           <div className="map-location-pulse" aria-hidden="true" />
