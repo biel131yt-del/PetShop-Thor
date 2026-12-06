@@ -45,7 +45,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 
 function BrandLogo({ footer = false }: { footer?: boolean }) {
   return (
-    <a className={footer ? "brand footer-brand" : "brand"} href="#inicio" aria-label="Thor Pet Store - in�cio">
+    <a className={footer ? "brand footer-brand" : "brand"} href="#inicio" aria-label="Thor Pet Store - in&#xED;cio">
       <Image className="brand-logo" src="/thor-pet-store-logo.png" width={450} height={300}
         alt="Thor Pet Store" priority={!footer} />
     </a>
@@ -64,7 +64,7 @@ function ProductCard({ product, onAdd }: { product: Product; onAdd: (product: Pr
           aria-label={favorite ? "Remover " + product.name + " dos favoritos" : "Favoritar " + product.name}
           aria-pressed={favorite}><Icon name="heart" size={18} /></button>
         <button className="quick-add" onClick={() => onAdd(product)}
-          aria-label={"Adicionar " + product.name + " � sacola"}><Icon name="plus" size={20} /></button>
+          aria-label={"Adicionar " + product.name + " \u00e0 sacola"}><Icon name="plus" size={20} /></button>
       </div>
       <p className="product-category">{product.category}</p>
       <div className="product-name-row"><h3>{product.name}</h3></div>
@@ -130,12 +130,12 @@ export default function Home() {
 
   function sendOrder() {
     const lines = cart.map(({ product, quantity }) =>
-      " " + quantity + " � " + product.name + " - " + formatPrice(quantity * product.price)).join("\n");
+      "- " + quantity + " x " + product.name + " - " + formatPrice(quantity * product.price)).join("\n");
     const contact = delivery === "entrega"
       ? "Entrega para: " + (customer.city || "cidade a informar") + " - CEP " + (customer.cep || "a informar")
-      : "Retirada combinada na loja. Localiza��o: " + MAP_URL;
+      : "Retirada combinada na loja. Localiza\u00e7\u00e3o: " + MAP_URL;
     const message = [
-      "Ol�, Thor Pet Store! Quero pedir:",
+      "Ol\u00e1, Thor Pet Store! Quero pedir:",
       "",
       lines,
       "",
@@ -172,10 +172,10 @@ export default function Home() {
         <div className="search-box">
           <Icon name="search" size={19} />
           <input value={search} onChange={(e) => setSearch(e.target.value)}
-            placeholder="O que seu pet est� procurando?" aria-label="Buscar produtos" />
+            placeholder="O que seu pet est&#xE1; procurando?" aria-label="Buscar produtos" />
         </div>
         <div className="header-actions">
-          <a className="account-link" href="#sobre">Nossa hist�ria</a>
+          <a className="account-link" href="#sobre">Nossa hist&#xF3;ria</a>
           <button className="cart-button" onClick={() => setCartOpen(true)}
             aria-label={"Abrir sacola com " + count + " itens"}>
             <Icon name="bag" size={21} /><span>Sacola</span><i>{count}</i>
@@ -188,9 +188,9 @@ export default function Home() {
           {categories.slice(1).map((category) =>
             <button key={category} className={activeCategory === category ? "selected" : ""}
               onClick={() => selectCategory(category)}>{category}</button>)}
-          <a href="#sobre">A hist�ria do Thor</a>
+          <a href="#sobre">A hist&#xF3;ria do Thor</a>
           <button className="nav-offers" onClick={() => selectCategory("Todos")}>
-            Ver toda a cole��o <Icon name="arrow" size={15} />
+            Ver toda a cole&#xE7;&#xE3;o <Icon name="arrow" size={15} />
           </button>
         </div>
       </nav>
@@ -198,12 +198,12 @@ export default function Home() {
       <section className="hero" id="inicio">
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-spark"><Icon name="paw" size={15} /></span> MODA PET COM UM TOQUE DE PERSONALIDADE</div>
-          <h1>Seu pet veste<br />o pr�prio <em>estilo.</em></h1>
-          <p>Roupas, fantasias, peitorais e acess�rios para deixar cada passeio mais confort�vel e cheio de personalidade.</p>
+          <h1>Seu pet veste<br />o pr&#xF3;prio <em>estilo.</em></h1>
+          <p>Roupas, fantasias, peitorais e acess&#xF3;rios para deixar cada passeio mais confort&#xE1;vel e cheio de personalidade.</p>
           <a href="#colecao" className="primary-button">Explorar produtos <Icon name="arrow" size={18} /></a>
           <div className="hero-note">
             <span className="avatar-stack" aria-hidden="true"><i><Icon name="paw" size={15} /></i><i><Icon name="paw" size={15} /></i><i><Icon name="paw" size={15} /></i></span>
-            <span>Um jeitinho s� dele.<br /><b>Um carinho todo seu.</b></span>
+            <span>Um jeitinho s&#xF3; dele.<br /><b>Um carinho todo seu.</b></span>
           </div>
           <span className="hero-flower flower-one" aria-hidden="true"><Icon name="sparkle" size={24} /></span>
           <span className="hero-flower flower-two" aria-hidden="true"><Icon name="paw" size={18} /></span>
@@ -223,12 +223,12 @@ export default function Home() {
       </section>
 
       <section className="benefit-strip" aria-label="Vantagens da Thor Pet Store">
-        <div><span className="benefit-icon"><Icon name="truck" size={20} /></span><span><b>Enviamos para o Brasil</b><small>Seu pedido vai at� voc�</small></span></div>
+        <div><span className="benefit-icon"><Icon name="truck" size={20} /></span><span><b>Enviamos para o Brasil</b><small>Seu pedido vai at&#xE9; voc&#xEA;</small></span></div>
         <a href={MAP_URL} target="_blank" rel="noreferrer">
           <span className="benefit-icon"><Icon name="pin" size={20} /></span><span><b>Retirada local</b><small>Veja como chegar</small></span><Icon name="arrow" size={17} />
         </a>
         <a href="https://wa.me/5511983814912" target="_blank" rel="noreferrer">
-          <span className="benefit-icon"><Icon name="whatsapp" size={20} /></span><span><b>Atendimento pr�ximo</b><small>Fale com a equipe</small></span>
+          <span className="benefit-icon"><Icon name="whatsapp" size={20} /></span><span><b>Atendimento pr&#xF3;ximo</b><small>Fale com a equipe</small></span>
         </a>
         <a href="https://www.instagram.com/thorpetshop/" target="_blank" rel="noreferrer">
           <span className="benefit-icon"><Icon name="instagram" size={20} /></span><span><b>Acompanhe a loja</b><small>@thorpetshop</small></span><Icon name="arrow" size={17} />
@@ -238,12 +238,12 @@ export default function Home() {
       <section className="category-section">
         <div className="section-heading">
           <div><p className="eyebrow">PARA CADA JEITO DE SER</p><h2>Um look para cada <em>aventura.</em></h2></div>
-          <button onClick={() => selectCategory("Todos")}>Ver cole��o <Icon name="arrow" size={17} /></button>
+          <button onClick={() => selectCategory("Todos")}>Ver cole&#xE7;&#xE3;o <Icon name="arrow" size={17} /></button>
         </div>
         <div className="category-cards">
           <button className="category-card category-clothes" onClick={() => selectCategory("Roupas")}>
             <span className="category-num"><Icon name="shirt" size={14} /> PARA VESTIR</span>
-            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=650&q=80" alt="Cachorro para a cole��o de roupas" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=650&q=80" alt="Cachorro para a cole&#xE7;&#xE3;o de roupas" loading="lazy" />
             <span className="category-label"><b>Roupinhas</b><i><Icon name="arrow" size={18} /></i></span>
           </button>
           <button className="category-card category-play" onClick={() => selectCategory("Fantasias")}>
@@ -256,10 +256,10 @@ export default function Home() {
             <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=650&q=80" alt="Amigos de quatro patas no passeio" loading="lazy" />
             <span className="category-label"><b>Peitorais e guias</b><i><Icon name="arrow" size={18} /></i></span>
           </button>
-          <button className="category-card category-cats" onClick={() => selectCategory("�culos pet")}>
+          <button className="category-card category-cats" onClick={() => selectCategory("\u00d3culos pet")}>
             <span className="category-num"><Icon name="glasses" size={14} /> DETALHES QUE ENCANTAM</span>
-            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=650&q=80" alt="Gato curioso para a cole��o de acess�rios" loading="lazy" />
-            <span className="category-label"><b>�culos pet</b><i><Icon name="arrow" size={18} /></i></span>
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=650&q=80" alt="Gato curioso para a cole&#xE7;&#xE3;o de acess&#xF3;rios" loading="lazy" />
+            <span className="category-label"><b>&#xD3;culos pet</b><i><Icon name="arrow" size={18} /></i></span>
           </button>
         </div>
       </section>
@@ -267,7 +267,7 @@ export default function Home() {
       <section className="products-section" id="colecao">
         <div className="section-heading product-heading">
           <div><p className="eyebrow">ESCOLHAS DA THOR PET STORE</p>
-            <h2>{activeCategory === "Todos" ? <>Pe�as para chamar de <em>favoritas.</em></> : <>{activeCategory} para <em>aproveitar.</em></>}</h2>
+            <h2>{activeCategory === "Todos" ? <>Pe&#xE7;as para chamar de <em>favoritas.</em></> : <>{activeCategory} para <em>aproveitar.</em></>}</h2>
           </div>
           <button onClick={() => setActiveCategory("Todos")}>Ver todos os produtos <Icon name="arrow" size={17} /></button>
         </div>
@@ -282,7 +282,7 @@ export default function Home() {
             <ProductCard key={product.id} product={product} onAdd={addToCart} />)}</div>
           : <div className="empty-state"><span><Icon name="paw" size={27} /></span>
             <h3>Em breve, mais novidades.</h3>
-            <p>Converse com a equipe pelo WhatsApp para saber o que est� dispon�vel.</p>
+            <p>Converse com a equipe pelo WhatsApp para saber o que est&#xE1; dispon&#xED;vel.</p>
             <button className="text-link" onClick={() => setActiveCategory("Todos")}>Ver todos os produtos <Icon name="arrow" size={16} /></button>
           </div>}
         <div className="catalog-note">Fotos ilustrativas. Confirme cores, tamanhos, valores e disponibilidade com a loja.</div>
@@ -291,15 +291,15 @@ export default function Home() {
       <section className="story-section" id="sobre">
         <div className="story-image">
           <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1100&q=86"
-            alt="C�es aproveitando um passeio juntos" loading="lazy" />
+            alt="C&#xE3;es aproveitando um passeio juntos" loading="lazy" />
           <span className="story-stamp">DESDE<br /><b>2017</b><br />COM CARINHO</span>
         </div>
         <div className="story-copy">
-          <p className="eyebrow">TUDO COME�OU COM O THOR</p>
+          <p className="eyebrow">TUDO COME&#xC7;OU COM O THOR</p>
           <h2>Um pet mudou<br />o nosso <em>olhar.</em></h2>
-          <p>O Thor chegou em 2016 e apresentou � fam�lia um mundo novo. No ano seguinte nasceu a Thor Pet Store, com uma miss�o simples: reunir produtos de qualidade para c�es e gatos e celebrar o estilo �nico de cada um.</p>
+          <p>O Thor chegou em 2016 e apresentou &#xE0; fam&#xED;lia um mundo novo. No ano seguinte nasceu a Thor Pet Store, com uma miss&#xE3;o simples: reunir produtos de qualidade para c&#xE3;es e gatos e celebrar o estilo &#xFA;nico de cada um.</p>
           <a href="https://www.instagram.com/thorpetshop/" target="_blank" rel="noreferrer" className="story-link">
-            Conhe�a a nossa hist�ria <Icon name="arrow" size={17} />
+            Conhe&#xE7;a a nossa hist&#xE7;ria <Icon name="arrow" size={17} />
           </a>
           <span className="story-doodle" aria-hidden="true"><Icon name="paw" size={35} /></span>
         </div>
@@ -309,9 +309,9 @@ export default function Home() {
         <div className="local-copy">
           <span className="local-pin"><Icon name="pin" size={19} /></span>
           <div>
-            <p className="eyebrow">A THOR PET STORE TAMB�M EST� POR PERTO</p>
-            <h2>Prefere retirar? <em>Combinamos com voc�.</em></h2>
-            <p>Consulte a equipe pelo WhatsApp para combinar a retirada e receber a localiza��o da loja.</p>
+            <p className="eyebrow">A THOR PET STORE TAMB&#xC9;M EST&#xC1; POR PERTO</p>
+            <h2>Prefere retirar? <em>Combinamos com voc&#xEA;.</em></h2>
+            <p>Consulte a equipe pelo WhatsApp para combinar a retirada e receber a localiza&#xE7;&#xE3;o da loja.</p>
             <a className="light-button" href={MAP_URL} target="_blank" rel="noreferrer">Ver no mapa <Icon name="arrow" size={17} /></a>
           </div>
         </div>
@@ -327,7 +327,7 @@ export default function Home() {
         <span className="newsletter-spark" aria-hidden="true"><Icon name="sparkle" size={24} /></span>
         <p className="eyebrow">SIGA @THORPETSHOP</p>
         <h2>Novidades e ideias para <em>curtir juntos.</em></h2>
-        <p>Acompanhe os lan�amentos, conhe�a os produtos e compartilhe momentos com a gente.</p>
+        <p>Acompanhe os lan&#xE7;amentos, conhe&#xE7;a os produtos e compartilhe momentos com a gente.</p>
         <a href="https://www.instagram.com/thorpetshop/" target="_blank" rel="noreferrer" className="primary-button">
           <Icon name="instagram" size={18} /> Acompanhar no Instagram
         </a>
@@ -343,9 +343,9 @@ export default function Home() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>� {new Date().getFullYear()} Thor Pet Store</span>
+          <span>&#xA9; {new Date().getFullYear()} Thor Pet Store</span>
           <span>Feito com carinho para quem ama pet.</span>
-          <a href={MAP_URL} target="_blank" rel="noreferrer">Ver localiza��o <Icon name="pin" size={14} /></a>
+          <a href={MAP_URL} target="_blank" rel="noreferrer">Ver localiza&#xE7;&#xE3;o <Icon name="pin" size={14} /></a>
         </div>
       </footer>
 
@@ -356,7 +356,7 @@ export default function Home() {
           </div>
           {cart.length === 0
             ? <div className="cart-empty"><div className="empty-bag"><Icon name="bag" size={30} /></div>
-              <h3>Sua sacola est� vazia.</h3><p>Explore as pe�as e encontre algo especial para o seu pet.</p>
+              <h3>Sua sacola est&#xE1; vazia.</h3><p>Explore as pe&#xE7;as e encontre algo especial para o seu pet.</p>
               <button className="primary-button" onClick={() => setCartOpen(false)}>Continuar comprando <Icon name="arrow" size={17} /></button>
             </div>
             : <>
@@ -381,7 +381,7 @@ export default function Home() {
                 </div>
                 <label className="pickup-name">Seu nome
                   <input value={customer.name} onChange={(e) => setCustomer({ ...customer, name: e.target.value })}
-                    placeholder="Como podemos chamar voc�?" autoComplete="name" />
+                    placeholder="Como podemos chamar voc&#xEA;?" autoComplete="name" />
                 </label>
                 {delivery === "entrega"
                   ? <div className="address-fields">
@@ -390,11 +390,11 @@ export default function Home() {
                     <label>CEP<input value={customer.cep} onChange={(e) => setCustomer({ ...customer, cep: e.target.value })}
                       placeholder="00000-000" inputMode="numeric" autoComplete="postal-code" /></label>
                   </div>
-                  : <a className="pickup-map-link" href={MAP_URL} target="_blank" rel="noreferrer"><Icon name="pin" size={15} /> Consultar localiza��o da loja</a>}
+                  : <a className="pickup-map-link" href={MAP_URL} target="_blank" rel="noreferrer"><Icon name="pin" size={15} /> Consultar localiza&#xE7;&#xE3;o da loja</a>}
               </div>
               <div className="cart-summary">
                 <div><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
-                <small>Frete, prazo e disponibilidade ser�o confirmados pelo WhatsApp.</small>
+                <small>Frete, prazo e disponibilidade ser&#xE3;o confirmados pelo WhatsApp.</small>
                 <button className="whatsapp-button" onClick={sendOrder}><Icon name="whatsapp" size={19} /> Finalizar pelo WhatsApp</button>
                 <button className="continue-link" onClick={() => setCartOpen(false)}>Continuar comprando</button>
               </div>
@@ -404,3 +404,4 @@ export default function Home() {
     </main>
   );
 }
+

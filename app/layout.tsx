@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const description =
-  "Roupas, fantasias e acess�rios cheios de personalidade para c�es e gatos. Envio para todo o Brasil e retirada local combinada pelo WhatsApp.";
+  "Roupas, fantasias e acess\u00f3rios cheios de personalidade para c\u00e3es e gatos. Envio para todo o Brasil e retirada local combinada pelo WhatsApp.";
 
 export const metadata: Metadata = {
-  title: "Thor Pet Store | Moda e acess�rios para pets",
+  title: "Thor Pet Store | Moda e acess\u00f3rios para pets",
   description,
   applicationName: "Thor Pet Store",
   openGraph: {
-    title: "Thor Pet Store | Moda e acess�rios para pets",
+    title: "Thor Pet Store | Moda e acess\u00f3rios para pets",
     description,
     type: "website",
     locale: "pt_BR",

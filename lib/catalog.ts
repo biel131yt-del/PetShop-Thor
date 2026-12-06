@@ -10,7 +10,7 @@ export type Product = {
   tag?: string;
 };
 
-// Cat�logo provis�rio baseado em produtos exibidos na loja atual.
+// CatCatalogologo provisprovisoriorio baseado em produtos exibidos na loja atual.
 // Fotos, valores e disponibilidade devem ser confirmados com a equipe da Thor.
 export const demoProducts: Product[] = [
   {
@@ -27,7 +27,7 @@ export const demoProducts: Product[] = [
   {
     id: "unicorn-bag",
     slug: "peitoral-mochila-unicornio",
-    name: "Peitoral Mochila Unic�rnio",
+    name: "Peitoral Mochila Unic\u00f3rnio",
     category: "Peitorais",
     price: 69.9,
     image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=82",
@@ -37,7 +37,7 @@ export const demoProducts: Product[] = [
   {
     id: "jeans-poa",
     slug: "cropped-jeans-poa",
-    name: "Cropped Jeans Po�",
+    name: "Cropped Jeans Po\u00e1",
     category: "Roupas",
     price: 119.8,
     image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=82",
@@ -46,8 +46,8 @@ export const demoProducts: Product[] = [
   {
     id: "heart-glasses",
     slug: "oculos-coracao-nuvem-8cm",
-    name: "�culos Cora��o Nuvem 8 cm",
-    category: "�culos pet",
+    name: "\u00d3culos Cora\u00e7\u00e3o Nuvem 8 cm",
+    category: "\u00d3culos pet",
     price: 18,
     image: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=900&q=82",
     tone: "#f2e5ec",
@@ -65,18 +65,18 @@ export const demoProducts: Product[] = [
   {
     id: "california-uv",
     slug: "regata-california-protecao-uv",
-    name: "Regata Calif�rnia Prote��o UV",
+    name: "Regata Calif\u00f3rnia Prote\u00e7\u00e3o UV",
     category: "Roupas",
     price: 79.9,
     image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=82",
     tone: "#e8eee1",
-    tag: "Prote��o UV",
+    tag: "Prote\u00e7\u00e3o UV",
   },
   {
     id: "round-glasses",
     slug: "oculos-redondo-8cm",
-    name: "�culos Redondo 8 cm",
-    category: "�culos pet",
+    name: "\u00d3culos Redondo 8 cm",
+    category: "\u00d3culos pet",
     price: 20,
     image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=82",
     tone: "#ede8df",
@@ -93,8 +93,9 @@ export const demoProducts: Product[] = [
   },
 ];
 
-export const categories = ["Todos", "Roupas", "Fantasias", "�culos pet", "Peitorais", "Brinquedos", "Camas"];
+export const categories = ["Todos", "Roupas", "Fantasias", "\u00d3culos pet", "Peitorais", "Brinquedos", "Camas"];
 
 export function formatPrice(value: number) {
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 }
+
