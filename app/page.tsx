@@ -168,7 +168,7 @@ export default function Home() {
       </div>
 
       <header className="site-header">
-        <button className="mobile-menu-button" onClick={() => setMobileMenu(!mobileMenu)}
+        <button className="mobile-menu-button" onClick={() => setMobileMenu((open) => !open)}
           aria-label={mobileMenu ? "Fechar menu" : "Abrir menu"} aria-expanded={mobileMenu}>
           <Icon name={mobileMenu ? "close" : "menu"} />
         </button>
@@ -187,7 +187,7 @@ export default function Home() {
         </div>
       </header>
 
-      <nav className={"category-nav " + (mobileMenu ? "is-open" : "")} aria-label="Categorias de produtos">
+      <nav className="category-nav" aria-label="Categorias de produtos">
         <div className="nav-inner">
           {categories.slice(1).map((category) =>
             <button key={category} className={activeCategory === category ? "selected" : ""}
@@ -198,6 +198,25 @@ export default function Home() {
           </button>
         </div>
       </nav>
+
+      {mobileMenu && <div className="mobile-drawer-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setMobileMenu(false); }}>
+        <aside className="mobile-drawer" aria-label="Menu principal" aria-modal="true" role="dialog">
+          <div className="mobile-drawer-head">
+            <div><p className="eyebrow">THOR PET STORE</p><h2>Encontre o estilo do seu pet.</h2></div>
+            <button className="close-button" onClick={() => setMobileMenu(false)} aria-label="Fechar menu"><Icon name="close" /></button>
+          </div>
+          <nav className="mobile-drawer-links" aria-label="Navegação principal">
+            <p className="eyebrow">COMPRE POR CATEGORIA</p>
+            {categories.slice(1).map((category) =>
+              <button key={category} onClick={() => selectCategory(category)}>{category}<Icon name="arrow" size={17} /></button>)}
+            <a href="#sobre" onClick={() => setMobileMenu(false)}>A história do Thor<Icon name="arrow" size={17} /></a>
+            <button className="mobile-drawer-all" onClick={() => selectCategory("Todos")}>Ver toda a coleção<Icon name="arrow" size={17} /></button>
+          </nav>
+          <a className="mobile-drawer-whatsapp" href="https://wa.me/5511983814912" target="_blank" rel="noreferrer">
+            <Icon name="whatsapp" size={19} /> Fale com a nossa equipe
+          </a>
+        </aside>
+      </div>}
 
       <section className="hero" id="inicio">
         <div className="hero-copy">
