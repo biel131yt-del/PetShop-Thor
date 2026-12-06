@@ -10,8 +10,8 @@ export type Product = {
   tag?: string;
 };
 
-// Temporary storefront data based on products publicly shown on Thor's current store.
-// Replace with the live Neon catalog as soon as inventory and product photography are confirmed.
+// Cat�logo provis�rio baseado em produtos exibidos na loja atual.
+// Fotos, valores e disponibilidade devem ser confirmados com a equipe da Thor.
 export const demoProducts: Product[] = [
   {
     id: "dress-red",
@@ -22,7 +22,7 @@ export const demoProducts: Product[] = [
     compareAt: 178,
     image: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=82",
     tone: "#f5e8e1",
-    tag: "-30%",
+    tag: "Oferta",
   },
   {
     id: "unicorn-bag",
@@ -89,7 +89,7 @@ export const demoProducts: Product[] = [
     price: 169.9,
     image: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=900&q=82",
     tone: "#f1e8ef",
-    tag: "Mais vendido",
+    tag: "Destaque",
   },
 ];
 
@@ -98,4 +98,3 @@ export const categories = ["Todos", "Roupas", "Fantasias", "�culos pet", "Peit
 export function formatPrice(value: number) {
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 }
-

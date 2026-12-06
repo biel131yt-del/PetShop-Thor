@@ -1,21 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const description =
+  "Roupas, fantasias e acess�rios cheios de personalidade para c�es e gatos. Envio para todo o Brasil e retirada local combinada pelo WhatsApp.";
+
 export const metadata: Metadata = {
-  title: "Thor Pet Store | Estilo e conforto para seu pet",
-  description:
-    "Roupas, acess�rios e novidades para c�es e gatos. Enviamos para todo o Brasil e voc� tamb�m pode retirar localmente.",
+  title: "Thor Pet Store | Moda e acess�rios para pets",
+  description,
   applicationName: "Thor Pet Store",
   openGraph: {
-    title: "Thor Pet Store | Estilo e conforto para seu pet",
-    description: "Encontre roupas e acess�rios cheios de personalidade para o seu pet.",
+    title: "Thor Pet Store | Moda e acess�rios para pets",
+    description,
     type: "website",
     locale: "pt_BR",
+    images: [{ url: "/thor-pet-store-logo.png", width: 1536, height: 1024, alt: "Logo da Thor Pet Store" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f7f3",
+  themeColor: "#f8f8f5",
   width: "device-width",
   initialScale: 1,
 };
@@ -27,4 +30,3 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     </html>
   );
 }
-
