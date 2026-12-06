@@ -84,13 +84,10 @@ export default function Home() {
   const [delivery, setDelivery] = useState<Delivery>("entrega");
   const [customer, setCustomer] = useState({ name: "", city: "", cep: "" });
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [mapZoom, setMapZoom] = useState(1);
-
-  const mapScale = 1 / Math.pow(1.65, mapZoom - 1);
   const mapLat = -23.6022927;
   const mapLng = -46.7387472;
-  const mapLatSpan = 0.006 * mapScale;
-  const mapLngSpan = 0.012 * mapScale;
+  const mapLatSpan = 0.006;
+  const mapLngSpan = 0.012;
   const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${mapLng - mapLngSpan / 2}%2C${mapLat - mapLatSpan / 2}%2C${mapLng + mapLngSpan / 2}%2C${mapLat + mapLatSpan / 2}&layer=mapnik&marker=${mapLat}%2C${mapLng}`;
 
   useEffect(() => {
@@ -326,12 +323,6 @@ export default function Home() {
           <iframe className="local-map-frame" src={mapEmbedUrl} title="Mapa interativo da loja Thor Pet Store" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <div className="map-live-badge"><span /> Mapa interativo</div>
           <div className="map-attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Mapa: � OpenStreetMap contributors</a></div>
-          <div className="map-controls" aria-label="Controles de zoom do mapa">
-            <button type="button" aria-label="Aproximar mapa" disabled={mapZoom >= 5}
-              onClick={() => setMapZoom((zoom) => Math.min(5, zoom + 1))}>+</button>
-            <button type="button" aria-label="Afastar mapa" disabled={mapZoom <= 1}
-              onClick={() => setMapZoom((zoom) => Math.max(1, zoom - 1))}>-</button>
-          </div>
           <a className="map-open-link" href={MAP_URL} target="_blank" rel="noreferrer" aria-label="Abrir rota no Google Maps">
             <Icon name="arrow" size={16} />
           </a>
