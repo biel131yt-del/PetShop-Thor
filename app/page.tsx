@@ -84,6 +84,7 @@ export default function Home() {
   const [delivery, setDelivery] = useState<Delivery>("entrega");
   const [customer, setCustomer] = useState({ name: "", city: "", cep: "" });
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [stickyHeader, setStickyHeader] = useState(false);
   const mapLat = -23.6022927;
   const mapLng = -46.7387472;
   const mapLatSpan = 0.006;
@@ -105,6 +106,16 @@ export default function Home() {
   }, []);
 
   useEffect(() => { window.localStorage.setItem("thor-cart", JSON.stringify(cart)); }, [cart]);
+
+  useEffect(() => {
+    const hero = document.querySelector("#inicio");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setStickyHeader(!entry.isIntersecting);
+    }, { threshold: 0 });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   const visibleProducts = useMemo(() => products.filter((product) => {
     const categoryMatch = activeCategory === "Todos" || product.category === activeCategory;
@@ -167,7 +178,7 @@ export default function Home() {
         <span className="announcement-right">Thor Pet Store - desde 2017, com carinho em cada detalhe</span>
       </div>
 
-      <header className="site-header">
+      <header className={"site-header" + (stickyHeader ? " is-sticky" : "")}>
         <button className="mobile-menu-button" onClick={() => setMobileMenu((open) => !open)}
           aria-label={mobileMenu ? "Fechar menu" : "Abrir menu"} aria-expanded={mobileMenu}>
           <Icon name={mobileMenu ? "close" : "menu"} />
