@@ -84,6 +84,14 @@ export default function Home() {
   const [delivery, setDelivery] = useState<Delivery>("entrega");
   const [customer, setCustomer] = useState({ name: "", city: "", cep: "" });
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [mapZoom, setMapZoom] = useState(1);
+
+  const mapScale = 1 / Math.pow(1.65, mapZoom - 1);
+  const mapLat = -23.6022927;
+  const mapLng = -46.7387472;
+  const mapLatSpan = 0.006 * mapScale;
+  const mapLngSpan = 0.012 * mapScale;
+  const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${mapLng - mapLngSpan / 2}%2C${mapLat - mapLatSpan / 2}%2C${mapLng + mapLngSpan / 2}%2C${mapLat + mapLatSpan / 2}&layer=mapnik&marker=${mapLat}%2C${mapLng}`;
 
   useEffect(() => {
     const saved = window.localStorage.getItem("thor-cart");
@@ -311,14 +319,23 @@ export default function Home() {
             <p className="eyebrow">A THOR PET STORE TAMB&#xC9;M EST&#xC1; POR PERTO</p>
             <h2>Prefere retirar? <em>Combinamos com voc&#xEA;.</em></h2>
             <p>Consulte a equipe pelo WhatsApp para combinar a retirada e receber a localiza&#xE7;&#xE3;o da loja.</p>
-            <a className="light-button" href={MAP_URL} target="_blank" rel="noreferrer">Ver no mapa <Icon name="arrow" size={17} /></a>
+            <a className="light-button" href={MAP_URL} target="_blank" rel="noreferrer">Tra\u00E7ar rota <Icon name="arrow" size={17} /></a>
           </div>
         </div>
-        <div className="local-art" aria-hidden="true">
-          <span className="local-spark"><Icon name="sparkle" size={20} /></span>
-          <div className="local-map-dots" />
-          <div className="local-map-pin"><Icon name="pin" size={30} /></div>
-          <span className="local-paw"><Icon name="paw" size={26} /></span>
+        <div className="local-art" aria-label="Mapa interativo da regi�o da Thor Pet Store">
+          <iframe className="local-map-frame" src={mapEmbedUrl} title="Mapa interativo da localiza��o da Thor Pet Store"
+            loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <div className="map-live-badge"><span /> Mapa interativo</div>
+          <div className="map-location-pulse" aria-hidden="true" />
+          <div className="map-controls" aria-label="Controles de zoom do mapa">
+            <button type="button" aria-label="Aproximar mapa" disabled={mapZoom >= 5}
+              onClick={() => setMapZoom((zoom) => Math.min(5, zoom + 1))}>+</button>
+            <button type="button" aria-label="Afastar mapa" disabled={mapZoom <= 1}
+              onClick={() => setMapZoom((zoom) => Math.max(1, zoom - 1))}>-</button>
+          </div>
+          <a className="map-open-link" href={MAP_URL} target="_blank" rel="noreferrer" aria-label="Abrir rota no Google Maps">
+            <Icon name="arrow" size={16} />
+          </a>
         </div>
       </section>
 
@@ -403,4 +420,5 @@ export default function Home() {
     </main>
   );
 }
+
 
