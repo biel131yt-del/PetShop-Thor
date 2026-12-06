@@ -324,6 +324,13 @@ export default function Home() {
         </div>
         <div className="local-art" aria-label="Mapa interativo da regiao da Thor Pet Store">
           <iframe className="local-map-frame" src={mapEmbedUrl} title="Mapa interativo da loja Thor Pet Store" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <svg className="map-illustration" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
+            <path className="map-block" d="M0 0h154l-22 62H0zm190 0h129l-29 48H174zm183 0h123v58H341zM0 97l99-8-12 72H0zm128-8 111-10-7 65-113 17zm169-19 96 6-14 65-92-2zm139 3h64v88l-82-4zM0 198h77l-9 102H0zm99-17 102-14-9 77-110 14zm139 8 102-9-18 120H225zm136-15 92 4 14 122H355z" />
+            <path className="map-road" d="M-12 78C85 92 101 48 189 52s125 58 211 44 77-31 118-34M-20 183c75-27 102-7 163-12s101-52 159-42 106 52 218 28M91-15c18 76 6 112 28 163s56 72 67 164M322-17c-22 63-18 98 0 145s15 92-12 191" />
+            <path className="map-road map-road-small" d="M-10 126c83 5 136 23 199 10s122-37 202-20 89 21 122 12M-14 232c79-9 101 2 150 33s104 32 154 18 110-27 223-10M154-12c-8 53-7 89 12 126s43 64 39 106M421-8c-20 54-17 100 5 137s21 81 12 182" />
+            <path className="map-route-track" d="M45 264c42-20 66-38 108-41s69-16 74-43 9-27 23-30" />
+            <path className="map-route" d="M45 264c42-20 66-38 108-41s69-16 74-43 9-27 23-30" />
+          </svg>
           <div className="map-live-badge"><span /> Mapa interativo</div>
           <div className="map-location-pulse" aria-hidden="true" />
           <div className="map-controls" aria-label="Controles de zoom do mapa">
