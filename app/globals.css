@@ -73,7 +73,14 @@
 /* Interactive store map */
 .local-banner{grid-template-columns:1.15fr .85fr;min-height:300px}
 .local-art{position:relative;min-height:300px;isolation:isolate;background:#dfe8d8}
-.local-map-frame{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.72) contrast(.96)}
+.local-map-frame{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:.2;filter:saturate(.62) contrast(.94)}
+.map-illustration{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
+.map-block{fill:#cbdcc9;opacity:.47}
+.map-road{fill:none;stroke:#fbfaf2;stroke-width:17;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.map-road-small{stroke-width:8;opacity:.9}
+.map-route-track,.map-route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map-route-track{stroke:#294c38;stroke-width:7;opacity:.55}
+.map-route{stroke:#c7e947;stroke-width:3.4;stroke-dasharray:7 8;filter:drop-shadow(0 1px 2px #294c3870);animation:map-route-flow 1.4s linear infinite}
 .map-live-badge{position:absolute;z-index:2;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #ffffffa8;border-radius:30px;background:#f9fbf1eF;color:#294c38;font-size:9px;font-weight:700;letter-spacing:.03em;box-shadow:0 4px 16px #14251a20;pointer-events:none}
 .map-live-badge span{width:7px;height:7px;border-radius:50%;background:#7da441;box-shadow:0 0 0 0 #7da44188;animation:map-live 1.8s ease-out infinite}
 .map-location-pulse{position:absolute;z-index:1;left:50%;top:50%;width:31px;height:31px;border:1px solid #b4d855;border-radius:50%;background:#d6ef6535;box-shadow:0 0 0 6px #d6ef651f;transform:translate(-50%,-50%);animation:map-pulse 2.4s ease-out infinite;pointer-events:none}
@@ -84,8 +91,9 @@
 .map-open-link{position:absolute;z-index:2;right:14px;bottom:14px}
 @keyframes map-pulse{0%{box-shadow:0 0 0 0 #d6ef6580;opacity:1}75%,100%{box-shadow:0 0 0 18px #d6ef6500;opacity:.72}}
 @keyframes map-live{0%{box-shadow:0 0 0 0 #7da44188}70%,100%{box-shadow:0 0 0 7px #7da44100}}
+@keyframes map-route-flow{to{stroke-dashoffset:-30}}
 @media(max-width:640px){.local-banner{grid-template-columns:1fr}.local-art{height:230px;min-height:230px}.map-live-badge{top:11px;left:11px}.map-controls{right:11px;top:11px}.map-open-link{right:11px;bottom:11px}}
-@media(prefers-reduced-motion:reduce){.map-live-badge span,.map-location-pulse{animation:none}}
+@media(prefers-reduced-motion:reduce){.map-live-badge span,.map-location-pulse,.map-route{animation:none}}
 @media(max-width:900px){
   .site-header{height:102px}
   .brand-logo{width:145px;height:94px}
