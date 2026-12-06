@@ -69,6 +69,23 @@
 .site-header{height:108px}
 .brand-logo{width:168px;height:106px;object-fit:contain;object-position:center;background:transparent!important;mix-blend-mode:normal}
 .footer-brand .brand-logo{width:156px;height:100px}
+
+/* Interactive store map */
+.local-banner{grid-template-columns:1.15fr .85fr;min-height:300px}
+.local-art{position:relative;min-height:300px;isolation:isolate;background:#dfe8d8}
+.local-map-frame{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.72) contrast(.96)}
+.map-live-badge{position:absolute;z-index:2;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #ffffffa8;border-radius:30px;background:#f9fbf1eF;color:#294c38;font-size:9px;font-weight:700;letter-spacing:.03em;box-shadow:0 4px 16px #14251a20;pointer-events:none}
+.map-live-badge span{width:7px;height:7px;border-radius:50%;background:#7da441;box-shadow:0 0 0 0 #7da44188;animation:map-live 1.8s ease-out infinite}
+.map-location-pulse{position:absolute;z-index:1;left:50%;top:50%;width:31px;height:31px;border:1px solid #b4d855;border-radius:50%;background:#d6ef6535;box-shadow:0 0 0 6px #d6ef651f;transform:translate(-50%,-50%);animation:map-pulse 2.4s ease-out infinite;pointer-events:none}
+.map-controls{position:absolute;z-index:2;right:14px;top:14px;display:grid;gap:5px}
+.map-controls button,.map-open-link{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffffb3;border-radius:8px;background:#f9fbf1ed;color:#294c38;font:500 21px/1 'DM Sans',sans-serif;box-shadow:0 4px 16px #14251a20;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.map-controls button:hover,.map-open-link:hover{transform:translateY(-2px);background:#fff}
+.map-controls button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.map-open-link{position:absolute;z-index:2;right:14px;bottom:14px}
+@keyframes map-pulse{0%{box-shadow:0 0 0 0 #d6ef6580;opacity:1}75%,100%{box-shadow:0 0 0 18px #d6ef6500;opacity:.72}}
+@keyframes map-live{0%{box-shadow:0 0 0 0 #7da44188}70%,100%{box-shadow:0 0 0 7px #7da44100}}
+@media(max-width:640px){.local-banner{grid-template-columns:1fr}.local-art{height:230px;min-height:230px}.map-live-badge{top:11px;left:11px}.map-controls{right:11px;top:11px}.map-open-link{right:11px;bottom:11px}}
+@media(prefers-reduced-motion:reduce){.map-live-badge span,.map-location-pulse{animation:none}}
 @media(max-width:900px){
   .site-header{height:102px}
   .brand-logo{width:145px;height:94px}
@@ -78,3 +95,4 @@
   .brand-logo{width:116px;height:76px}
   .footer-brand .brand-logo{width:130px;height:85px}
 }
+
