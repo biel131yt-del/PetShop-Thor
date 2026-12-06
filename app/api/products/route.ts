@@ -17,7 +17,6 @@ export async function GET() {
     );
     return NextResponse.json({ products: rows, source: "neon" }, { headers: { "Cache-Control": "private, no-store" } });
   } catch {
-    return NextResponse.json({ error: "N�o foi poss�vel carregar o cat�logo agora." }, { status: 503 });
+    return NextResponse.json({ error: "N\u00e3o foi poss\u00edvel carregar o cat\u00e1logo agora." }, { status: 503 });
   }
 }
-
