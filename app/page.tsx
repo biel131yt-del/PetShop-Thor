@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import Image from "next/image";
 import { categories, demoProducts, formatPrice, type Product } from "@/lib/catalog";
 
 type CartLine = { product: Product; quantity: number };
@@ -46,8 +45,8 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 function BrandLogo({ footer = false }: { footer?: boolean }) {
   return (
     <a className={footer ? "brand footer-brand" : "brand"} href="#inicio" aria-label="Thor Pet Store - in&#xED;cio">
-      <Image className="brand-logo" src="/thor-pet-store-logo.png" width={450} height={300}
-        alt="Thor Pet Store" priority={!footer} />
+      <img className="brand-logo" src="/thor-pet-store-logo-clean.png?v=2" width={450} height={285}
+        alt="Thor Pet Store" loading={footer ? "lazy" : "eager"} />
     </a>
   );
 }

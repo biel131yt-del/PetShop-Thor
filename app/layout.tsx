@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description,
     type: "website",
     locale: "pt_BR",
-    images: [{ url: "/thor-pet-store-logo.png", width: 1536, height: 1024, alt: "Logo da Thor Pet Store" }],
+    images: [{ url: "/thor-pet-store-logo-clean.png", width: 1523, height: 964, alt: "Logo da Thor Pet Store" }],
   },
 };
 
