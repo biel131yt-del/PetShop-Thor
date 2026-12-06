@@ -325,6 +325,7 @@ export default function Home() {
         <div className="local-art" aria-label="Mapa interativo da regiao da Thor Pet Store">
           <iframe className="local-map-frame" src={mapEmbedUrl} title="Mapa interativo da loja Thor Pet Store" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <div className="map-live-badge"><span /> Mapa interativo</div>
+          <div className="map-attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Mapa: � OpenStreetMap contributors</a></div>
           <div className="map-controls" aria-label="Controles de zoom do mapa">
             <button type="button" aria-label="Aproximar mapa" disabled={mapZoom >= 5}
               onClick={() => setMapZoom((zoom) => Math.min(5, zoom + 1))}>+</button>
