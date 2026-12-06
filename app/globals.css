@@ -133,3 +133,43 @@
   .category-walk img{object-position:center 55%}
   .category-cats img{object-position:center 53%}
 }
+
+/* Header fixed at the top after the hero section leaves the viewport. */
+.site-header.is-sticky{
+  position:fixed;
+  z-index:40;
+  top:0;
+  left:0;
+  right:0;
+  width:100%;
+  height:82px;
+  padding-left:max(5.3%,calc((100vw - 1320px)/2));
+  padding-right:max(5.3%,calc((100vw - 1320px)/2));
+  background:#f8f8f5f5;
+  border-bottom:1px solid #e2e5dc;
+  box-shadow:0 8px 24px #19241b12;
+  backdrop-filter:blur(14px);
+  animation:sticky-header-in .22s ease both;
+}
+.site-header.is-sticky .brand-logo{width:132px;height:82px}
+@keyframes sticky-header-in{from{transform:translateY(-12px);opacity:.75}to{transform:translateY(0);opacity:1}}
+@media(max-width:900px){
+  .site-header.is-sticky{height:78px}
+  .site-header.is-sticky .brand-logo{width:116px;height:74px}
+}
+@media(max-width:640px){
+  .site-header.is-sticky{
+    height:66px;
+    min-height:66px;
+    padding:5px 15px;
+    grid-template-columns:30px 1fr auto;
+    gap:8px;
+  }
+  .site-header.is-sticky .brand-logo{width:96px;height:60px}
+  .site-header.is-sticky .search-box{display:none}
+  .site-header.is-sticky .header-actions{gap:0}
+  .site-header.is-sticky .cart-button{font-size:0}
+  .site-header.is-sticky .category-nav{display:none}
+  body:has(.site-header.is-sticky){scroll-padding-top:70px}
+}
+@media(prefers-reduced-motion:reduce){.site-header.is-sticky{animation:none}}
